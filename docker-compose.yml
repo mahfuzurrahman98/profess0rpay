@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - profess0rpay_runtime:/var/lib/profess0rpay
+      - profess0rpay_media:/var/www/html/pp-media/storage
+
+volumes:
+  profess0rpay_runtime:
+  profess0rpay_media:

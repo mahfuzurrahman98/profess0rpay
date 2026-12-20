@@ -307,13 +307,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 foreach (['db_host' => $db_host, 'db_port' => '3306', 'db_user' => $db_user, 'db_pass' => $db_pass, 'db_name' => $db_name, 'db_prefix' => 'pp_'] as $name => $value) {
                     $config_content .= '$'.$name.' = '.var_export($value, true).";\n";
                 }
-                $temporaryConfig = dirname($config_file).'/.pp-config-'.bin2hex(random_bytes(12));
+                    // Docker deployments may expose pp-config.php as a symlink
+                    // into a persistent runtime volume. Resolve that target so
+                    // the atomic rename does not replace the symlink itself.
+                    $config_write_file = $config_file;
+                    if (is_link($config_file)) {
+                        $link_target = readlink($config_file);
+                        if ($link_target !== false) {
+                            $config_write_file = str_starts_with($link_target, DIRECTORY_SEPARATOR)
+                                ? $link_target
+                                : dirname($config_file) . DIRECTORY_SEPARATOR . $link_target;
+                        }
+                    }
+                    $temporaryConfig = dirname($config_write_file).'/.pp-config-'.bin2hex(random_bytes(12));
                 try {
                     if (file_put_contents($temporaryConfig, $config_content, LOCK_EX) !== strlen($config_content)
-                        || is_file($config_file) || !rename($temporaryConfig, $config_file)) {
+                            || is_file($config_file) || !rename($temporaryConfig, $config_write_file)) {
                         throw new RuntimeException('Could not save the application configuration.');
                     }
-                    @chmod($config_file, 0644);
+                        @chmod($config_write_file, 0644);
                 } finally {
                     if (is_file($temporaryConfig)) unlink($temporaryConfig);
                 }

@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+.idea
+*.log
+error_log
+pp-config.php
+install/install.lock
+pp-content/tmp/*
+pp-media/storage/*
+!pp-media/storage/.gitkeep
+docs
+*.md
+!README.md
