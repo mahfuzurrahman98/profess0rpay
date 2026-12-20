@@ -16,6 +16,8 @@ if [ ! -e "$APP_ROOT/install/install.lock" ] && [ ! -L "$APP_ROOT/install/instal
     ln -s "$RUNTIME_ROOT/install.lock" "$APP_ROOT/install/install.lock"
 fi
 
+# Let Apache follow its config link even in a sticky, writable document root.
+chown -h www-data:www-data "$APP_ROOT/pp-config.php" "$APP_ROOT/install/install.lock"
 chown -R www-data:www-data "$RUNTIME_ROOT" "$APP_ROOT/pp-media/storage"
 
 exec "$@"
