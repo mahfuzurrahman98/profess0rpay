@@ -1,13 +1,12 @@
 {
-  "active": false,
-  "id": "release-v202-app-v203-update",
+  "active": true,
+  "id": "v203-web-app-update",
   "type": "info",
   "scope": "dashboard",
-  "badge": "UPDATE",
-  "title": "Profess0rPay v2.0.2 & Companion App v2.0.3 are live!",
-  "message": "Includes 2-Way Telegram Bot, Janata Bank Auto-Verify, security fixes & AMOLED App v2.0.3.",
+  "badge": "NEW UPDATE",
+  "title": "Profess0rPay v2.0.3 (Web & Android App) Released",
+  "message": "Includes bKash Merchant TrxID & Unique Amount auto-verify, PayStation direct gateways, Binance/Bybit fix, plus faster & more reliable Android App SMS sync.",
   "cta_text": "Update Now",
   "cta_action": "system-update",
-  "cta_url": "",
   "dismissible": true
 }
